@@ -141,7 +141,7 @@ void delay_and_latch(unsigned long ms, bool poll_dit, bool poll_dah) {
     }
 
     process_usb_serial();
-    SerialUSB.delay(1);
+    SerialUSB.refresh(); // usbPoll only; no 1 ms blocking delay
   }
 }
 
@@ -225,8 +225,7 @@ void loop() {
   } else if (dah_latch) {
     send_dah();
   } else {
-    // Idle state: refresh USB CDC stack
+    // Idle: just poll USB (no delay) so a press is seen within microseconds
     SerialUSB.refresh();
-    SerialUSB.delay(10);
   }
 }
